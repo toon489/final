@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>โปรแกรมคำนวณ </title>
+</head>
+<body>
+
+    <h2>โปรแกรมคำนวณค่า </h2>
+
+    <!-- รับค่าน้ำหนัก -->
+    <label>น้ำหนัก (กิโลกรัม): </label>
+    <input type="number" id="weight"><br><br>
+
+    <!-- รับค่าส่วนสูง -->
+    <label>ส่วนสูง (เซนติเมตร): </label>
+    <input type="number" id="height"><br><br>
+
+    <!-- ปุ่มคำนวณ -->
+    <button onclick="calculateBMI()">คำนวณ</button>
+
+    <!-- แสดงผลลัพธ์ -->
+    <h3 id="result"></h3>
+
+    <script>
+        function calculateBMI() {
+            // ดึงค่า input
+            let weight = document.getElementById("weight").value;
+            let heightCm = document.getElementById("height").value;
+
+            // ตรวจสอบค่าว่าง
+            if(weight === "" || heightCm === ""){
+                document.getElementById("result").innerHTML = "กรุณากรอกข้อมูลให้ครบ";
+                return;
+            }
+
+            // แปลง cm เป็น เมตร
+            let heightM = heightCm / 100;
+
+            // คำนวณ BMI
+            let bmi = weight / (heightM * heightM);
+            bmi = bmi.toFixed(2);
+
+            // แปลผล
+            let status = "";
+
+            if(bmi < 18.5){
+                status = "ผอม";
+            } else if(bmi >= 18.5 && bmi <= 22.9){
+                status = "ปกติ";
+            } else if(bmi >= 23 && bmi <= 24.9){
+                status = "น้ำหนักเกิน";
+            } else {
+                status = "อ้วน";
+            }
+
+            // แสดงผลในหน้าเว็บ (DOM)
+            document.getElementById("result").innerHTML =
+                "ค่า BMI ของคุณ = " + bmi + "<br>ผลการประเมิน: " + status;
+        }
+    </script>
+
+</body>
+</html>
